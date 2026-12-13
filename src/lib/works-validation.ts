@@ -21,7 +21,9 @@ export function sortAndValidateWorks<T extends WorkLike>(works: readonly T[]): T
 
   const sorted = [...works].sort((a, b) => a.data.order - b.data.order);
   const duplicated = sorted.filter(
-    (work, index) => index > 0 && sorted[index - 1]?.data.order === work.data.order
+    (work, index) =>
+      sorted[index - 1]?.data.order === work.data.order ||
+      sorted[index + 1]?.data.order === work.data.order
   );
   if (duplicated.length > 0) {
     throw new Error(
