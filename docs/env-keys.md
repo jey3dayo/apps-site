@@ -2,7 +2,7 @@
 
 このリポジトリでは、機密情報を含む `.env` を `dotenvx` で暗号化してコミットし、復号鍵である `.env.keys` はローカル専用（Git 管理外）としています。
 
-`DOTENV_PRIVATE_KEY` が利用できない環境（Fork や Dependabot の PR など）でも、`PUBLIC_SITE_ORIGIN` が未設定または未復号（`encrypted:`）の場合は `config/resolve-site-origin.mjs` がデフォルト値（`https://jey3dayo.net`）へフォールバックするため、静的サイトのビルド自体は通る設計です。
+[サイトオリジンの解決処理](../config/resolve-site-origin.mjs) は、`PUBLIC_SITE_ORIGIN` が未設定、空白のみ、未復号（`encrypted:` で始まる）、または有効な HTTP/HTTPS URL でない場合に `https://jey3dayo.net` を使います。Fork や Dependabot の PR などで `DOTENV_PRIVATE_KEY` がなくても静的サイトをビルドできます。
 
 ## 1Password の保管場所
 
