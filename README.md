@@ -38,15 +38,7 @@ mise install
 pnpm install
 ```
 
-ローカルで暗号化済みの環境変数（Cloudflare 認証情報など）を扱う場合は、`.env.keys` をローカルに配置してください。`.env.keys` の復元・更新手順は [docs/env-keys.md](docs/env-keys.md) を参照してください。
-
-`.env` を編集するときは復号してから作業し、完了後に必ず再暗号化します。
-
-```bash
-pnpm env:decrypt
-# .env を編集
-pnpm env:encrypt
-```
+暗号化した環境変数を使う場合は、[復号鍵の復元手順](docs/env-keys.md#復元手順) に従って `.env.keys` を配置してください。`.env` の編集後は必ず再暗号化します。
 
 ## 主なコマンド
 
@@ -86,14 +78,13 @@ pnpm env:encrypt
 
 ## 環境変数
 
-- コミット対象: `.env`（`dotenvx` で管理）
-- ローカル専用（Git 管理外）: `.env.keys`
+鍵の保管・更新とサイトオリジンのフォールバック条件は [`.env.keys` と 1Password の運用](docs/env-keys.md) を参照してください。
 
-現在の定義変数:
+`.env` の暗号化対象は次のとおりです。
 
-- `PUBLIC_SITE_ORIGIN` - サイトオリジン（現在 `.env` では暗号化。未設定・復号不可時は `https://jey3dayo.net` にフォールバック）
-- `CLOUDFLARE_ACCOUNT_ID` - Cloudflare アカウント ID（暗号化）
-- `CLOUDFLARE_API_TOKEN` - Cloudflare API トークン（暗号化）
+- `PUBLIC_SITE_ORIGIN` - サイトオリジン
+- `CLOUDFLARE_ACCOUNT_ID` - Cloudflare アカウント ID
+- `CLOUDFLARE_API_TOKEN` - Cloudflare API トークン
 
 ローカル実行時は `dotenvx run` が `.env.keys` を自動で読み込みます。CI やリモートデプロイでは、`.env.keys` 内の `DOTENV_PRIVATE_KEY` をシークレットとして渡してください。
 
@@ -111,17 +102,13 @@ pnpm env:encrypt
 
 ## GitHub Actions
 
-利用するワークフロー:
-
 - `checks.yml` - `push`（`main` / `codex/**`）および PR で `actions-lock:verify` と `mise run ci` を実行
 - `deploy.yml` - `main` への `push` および手動実行（`workflow_dispatch`）で `mise run ci` 後にデプロイ
 - `pr-insights-labeler.yml` - PR の規模・種別ラベルを自動付与
+- `cloudflare-token-health.yml` - 毎週月曜と手動実行時に Cloudflare アカウントの API トークンを検証
 
 必要なリポジトリシークレット:
 
 - `DOTENV_PRIVATE_KEY`
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
-
-> [!NOTE]
-> `PUBLIC_SITE_ORIGIN` のフォールバックの詳細は [docs/env-keys.md](docs/env-keys.md) を参照。
