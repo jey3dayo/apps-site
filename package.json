@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": "26.15.0",
-    "pnpm": "12.21.0"
+    "pnpm": "12.29.0"
   },
   "scripts": {
     "dev": "dotenvx run --overload -f .env -- astro dev",
@@ -25,19 +25,19 @@
     "env:run": "dotenvx run --overload -f .env --"
   },
   "devDependencies": {
-    "@astrojs/mdx": "^8.1.6",
-    "@biomejs/biome": "^2.6.10",
+    "@astrojs/mdx": "^8.2.0",
+    "@biomejs/biome": "^2.6.11",
     "@dotenvx/dotenvx": "^2.38.2",
-    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/manrope": "5.3.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.11",
-    "astro": "^7.4.14",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "markdownlint-cli2": "^0.24.2",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.173.1"
   }
 }
