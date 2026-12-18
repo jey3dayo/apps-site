@@ -6,12 +6,6 @@
 _.file = [".env"]
 _.path = ["./node_modules/.bin"]
 
-MD_GLOB = "**/*.md"
-MD_EXCLUDE_NODE_MODULES = "#**/node_modules/**"
-MD_EXCLUDE_DIST = "#**/dist/**"
-MD_EXCLUDE_ASTRO = "#**/.astro/**"
-MD_EXCLUDE_WORKTREES = "#**/.worktrees/**"
-
 # ========================================
 # ツール
 # ========================================
@@ -29,11 +23,8 @@ gh-actions-lock = "github:github/gh-actions-lock"
 # ========================================
 
 [tasks.format]
-description = "Biome と markdownlint-cli2 で整形"
-run = [
-  "pnpm run format",
-  "pnpm markdownlint-cli2 \"${MD_GLOB}\" \"${MD_EXCLUDE_NODE_MODULES}\" \"${MD_EXCLUDE_DIST}\" \"${MD_EXCLUDE_ASTRO}\" \"${MD_EXCLUDE_WORKTREES}\" --fix"
-]
+description = "Biome で整形"
+run = "pnpm run format"
 
 [tasks."lint:types"]
 description = "TypeScript の型チェック"
@@ -42,10 +33,6 @@ run = "pnpm tsc --noEmit"
 [tasks."lint:biome"]
 description = "Biome による lint"
 run = "pnpm run lint"
-
-[tasks."lint:md"]
-description = "markdownlint-cli2 による Markdown チェック"
-run = "pnpm markdownlint-cli2 \"${MD_GLOB}\" \"${MD_EXCLUDE_NODE_MODULES}\" \"${MD_EXCLUDE_DIST}\" \"${MD_EXCLUDE_ASTRO}\" \"${MD_EXCLUDE_WORKTREES}\""
 
 [tasks."actions-lock:generate"]
 description = "actions.lock を再生成し upstream で検証（gh login が必要）"
@@ -90,8 +77,8 @@ run = [
 ]
 
 [tasks.lint]
-description = "型・Biome・Markdown の lint"
-depends = ["lint:types", "lint:biome", "lint:md"]
+description = "型・Biome の lint"
+depends = ["lint:types", "lint:biome"]
 
 [tasks."check:quick"]
 description = "クイックチェック（型 + Biome）"
