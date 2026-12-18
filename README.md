@@ -8,7 +8,7 @@ Astro と Cloudflare Workers Static Assets で構築した個人ポートフォ�
 - **UI**: Tailwind CSS v4 / class-variance-authority（cva）
 - **デプロイ**: Cloudflare Workers Static Assets（Wrangler / `public/_headers`）
 - **環境変数**: dotenvx（暗号化した `.env` をリポジトリ管理）
-- **開発ツール / 品質管理**: mise / pnpm / Biome / TypeScript / `node --test` / markdownlint-cli2 / gh-actions-lock
+- **開発ツール / 品質管理**: mise / pnpm / Biome / TypeScript / `node --test` / gh-actions-lock
 
 ## ルート構成
 
@@ -51,7 +51,6 @@ pnpm install
 - `pnpm cf:deploy` - Cloudflare Workers へデプロイ
 - `pnpm cf:deploy:dry-run` - 公開せずに Wrangler のバンドル・設定を検証
 - `pnpm deploy` - `build` と `cf:deploy` を連続実行
-- `pnpm check` - `build` と `cf:deploy:dry-run` を連続実行
 - `pnpm test` - Node 標準テストランナーで単体テストを実行
 - `pnpm lint` - Biome で lint チェック
 - `pnpm format` - Biome で自動整形
@@ -63,8 +62,8 @@ pnpm install
 
 日常的なチェックは `mise.toml` にまとめています。
 
-- `mise run format` - Biome と markdownlint-cli2 で自動整形
-- `mise run lint` - 型チェック / Biome / Markdown をまとめて検証
+- `mise run format` - Biome で自動整形
+- `mise run lint` - 型チェック / Biome をまとめて検証
 - `mise run test` - 単体テストを実行
 - `mise run check:quick` - 型チェックと Biome のみ高速実行
 - `mise run check` - 整形 + lint + テスト + ビルド + Cloudflare dry-run
