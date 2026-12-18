@@ -8,7 +8,7 @@ Astro と Cloudflare Workers Static Assets で構築した個人ポートフォ�
 - **UI**: Tailwind CSS v4 / class-variance-authority（cva）
 - **デプロイ**: Cloudflare Workers Static Assets（Wrangler / `public/_headers`）
 - **環境変数**: dotenvx（暗号化した `.env` をリポジトリ管理）
-- **開発ツール / 品質管理**: mise / pnpm / Biome / TypeScript / `node --test` / markdownlint-cli2 / yamllint / gh-actions-lock
+- **開発ツール / 品質管理**: mise / pnpm / Biome / TypeScript / `node --test` / markdownlint-cli2 / gh-actions-lock
 
 ## ルート構成
 
