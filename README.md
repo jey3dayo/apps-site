@@ -38,7 +38,7 @@ mise install
 pnpm install
 ```
 
-暗号化した環境変数を使う場合は、[復号鍵の復元手順](docs/env-keys.md#復元手順) に従って `.env.keys` を配置してください。`.env` の編集後は必ず再暗号化します。
+暗号化した環境変数を使う場合は、[復号鍵の復元手順](docs/env-keys.md#復元手順) に従って `.env.keys` を配置してください。
 
 ## 主なコマンド
 
@@ -64,7 +64,7 @@ pnpm install
 日常的なチェックは `mise.toml` にまとめています。
 
 - `mise run format` - Biome と markdownlint-cli2 で自動整形
-- `mise run lint` - 型チェック / Biome / Markdown / YAML をまとめて検証
+- `mise run lint` - 型チェック / Biome / Markdown をまとめて検証
 - `mise run test` - 単体テストを実行
 - `mise run check:quick` - 型チェックと Biome のみ高速実行
 - `mise run check` - 整形 + lint + テスト + ビルド + Cloudflare dry-run
