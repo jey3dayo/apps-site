@@ -18,6 +18,21 @@ test("order 昇順に並べ替え、件数が増えても通る", () => {
   );
 });
 
+test("入力の順序と内容を保ち、桁数の異なる order を数値の昇順に並べる", () => {
+  const input = [
+    { id: "a", data: { order: 10, featured: true } },
+    { id: "b", data: { order: 2, featured: false } },
+  ];
+  const before = structuredClone(input);
+
+  const sorted = sortAndValidateWorks(input);
+  assert.deepEqual(
+    sorted.map((work) => work.data.order),
+    [2, 10]
+  );
+  assert.deepEqual(input, before);
+});
+
 test("Works が 0 件のときはエラーにする", () => {
   assert.throws(() => sortAndValidateWorks([]), /0 件/);
 });
